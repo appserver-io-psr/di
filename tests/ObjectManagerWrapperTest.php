@@ -31,7 +31,7 @@ use AppserverIo\Storage\ArrayStorage;
  * @link      https://github.com/appserver-io-psr/di
  * @link      http://www.appserver.io
  */
-class ObjectManagerWrapperTest extends \PHPUnit_Framework_TestCase
+class ObjectManagerWrapperTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -43,7 +43,7 @@ class ObjectManagerWrapperTest extends \PHPUnit_Framework_TestCase
     {
 
         // create a stub for the ObjectManager interface
-        $stub = $this->getMock('\AppserverIo\Psr\Di\ObjectManagerInterface');
+        $stub = $this->getMockBuilder('\AppserverIo\Psr\Di\ObjectManagerInterface')->getMock();
 
         // configure the stub
         $stub->expects($this->once())
