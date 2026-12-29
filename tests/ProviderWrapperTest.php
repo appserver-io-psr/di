@@ -29,7 +29,7 @@ namespace AppserverIo\Psr\Di;
  * @link      https://github.com/appserver-io-psr/di
  * @link      http://www.appserver.io
  */
-class ProviderWrapperTest extends \PHPUnit_Framework_TestCase
+class ProviderWrapperTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -41,7 +41,7 @@ class ProviderWrapperTest extends \PHPUnit_Framework_TestCase
     {
 
         // create a stub for the Provider interface
-        $stub = $this->getMock('\AppserverIo\Psr\Di\ProviderInterface');
+        $stub = $this->getMockBuilder('\AppserverIo\Psr\Di\ProviderInterface')->getMock();
 
         // configure the stub
         $stub->expects($this->once())

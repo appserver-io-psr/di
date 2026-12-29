@@ -1,3 +1,16 @@
+# Version 4.0.0
+
+## Bugfixes
+
+* None
+
+## Features
+
+* Add missing methods stop() and postStartup() to the wrapper of the provider
+* Compatibility with PHP 8 (requires at least 8.2)
+* Compatibility with psr/container 1.1 and 2
+* Switch unit tests to PHPUnit 10.5
+
 # Version 3.0.0
 
 ## Bugfixes

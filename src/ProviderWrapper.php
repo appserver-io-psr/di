@@ -208,7 +208,7 @@ class ProviderWrapper implements ProviderInterface
      *
      * @return mixed Entry.
      */
-    public function get($id)
+    public function get(string $id)
     {
         return $this->provider->get($id);
     }
@@ -224,8 +224,32 @@ class ProviderWrapper implements ProviderInterface
      *
      * @return boolean TRUE if an entroy for the given identifier exists, else FALSE
      */
-    public function has($id)
+    public function has(string $id): bool
     {
         return $this->provider->has($id);
+    }
+
+    /**
+     * Shutdown the provider instance.
+     *
+     * @return void
+     * @see \AppserverIo\Psr\Application\ManagerInterface::stop()
+     */
+    public function stop()
+    {
+        $this->provider->stop();
+    }
+
+    /**
+     * Lifecycle callback that'll be invoked after the application has been started.
+     *
+     * @param \AppserverIo\Psr\Application\ApplicationInterface $application The application instance
+     *
+     * @return void
+     * @see \AppserverIo\Psr\Application\ManagerInterface::postStartup()
+     */
+    public function postStartup(ApplicationInterface $application)
+    {
+        $this->provider->postStartup($application);
     }
 }
